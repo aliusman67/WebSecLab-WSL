@@ -1,0 +1,38 @@
+<aside class="sidebar fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-base-content/10 bg-base-200/95 backdrop-blur-xl transition-transform duration-300 lg:translate-x-0"
+       :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'" aria-label="Primary navigation">
+  <div class="flex h-20 items-center justify-between border-b border-base-content/10 px-6">
+    <a href="{{ url_for('main.dashboard') }}" class="flex items-center gap-3" aria-label="OWASP Lab dashboard">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" class="size-9" alt="">
+      <div><p class="text-sm font-extrabold tracking-tight">OWASP <span class="text-cyan-500 dark:text-cyan-300">LAB</span></p><p class="font-mono text-[10px] tracking-[0.22em] text-base-content/40">TOP 10:2025</p></div>
+    </a>
+    <button class="icon-button lg:hidden" @click="sidebarOpen = false" aria-label="Close navigation"><i data-lucide="x" class="size-5"></i></button>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-4 py-6">
+    <p class="nav-label">Workspace</p>
+    <div class="mt-2 space-y-1">
+      <a class="nav-item {{ 'active' if active_page == 'dashboard' else '' }}" href="{{ url_for('main.dashboard') }}"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+      <a class="nav-item {{ 'active' if active_page == 'modules' else '' }}" href="{{ url_for('main.module_detail', module_id='a01') }}"><i data-lucide="boxes"></i><span>Lab modules</span><span class="ml-auto font-mono text-[10px] opacity-50">10</span></a>
+      <a class="nav-item {{ 'active' if active_page == 'solutions' else '' }}" href="{{ url_for('main.solution', module_id='a01') }}"><i data-lucide="book-open-check"></i><span>Solution guides</span></a>
+      {% if current_user.role_key == 'admin' %}<a class="nav-item {{ 'active' if active_page == 'admin' else '' }}" href="{{ url_for('main.admin') }}"><i data-lucide="shield-ellipsis"></i><span>Admin</span></a>{% endif %}
+    </div>
+
+    <p class="nav-label mt-8">OWASP modules</p>
+    <div class="mt-2 space-y-0.5">
+      {% for nav_module in all_modules %}
+        <a class="nav-item nav-module {{ 'active' if module and module.id == nav_module.id else '' }}" href="{{ url_for('main.module_detail', module_id=nav_module.id) }}">
+          <span class="font-mono text-[10px] font-bold text-cyan-600 dark:text-cyan-300">{{ nav_module.id|upper }}</span>
+          <span class="truncate">{{ nav_module.short_name }}</span>
+          {% if nav_module.id in completed_modules %}<i data-lucide="check" class="ml-auto size-3.5 text-emerald-500"></i>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </nav>
+
+  <div class="border-t border-base-content/10 p-4">
+    <div class="lab-status-card">
+      <div class="flex items-center gap-2"><span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span></span><span class="text-xs font-bold">Local lab online</span></div>
+      <p class="mt-2 text-[11px] leading-5 text-base-content/50">Isolated training environment<br>127.0.0.1:5000</p>
+    </div>
+  </div>
+</aside>

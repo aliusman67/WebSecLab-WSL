@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Sign in — OWASP Lab{% endblock %}
+{% block public_content %}
+<div class="login-shell min-h-screen">
+  <a href="{{ url_for('main.landing') }}" class="absolute left-5 top-5 z-20 flex items-center gap-3 sm:left-8 sm:top-8">
+    <img src="{{ url_for('static', filename='img/logo.svg') }}" class="size-9" alt=""><span class="text-sm font-extrabold text-white">OWASP <em class="not-italic text-cyan-400">LAB</em></span>
+  </a>
+  <button class="public-icon-button absolute right-5 top-5 z-20 sm:right-8 sm:top-8" @click="$store.theme.toggle()" aria-label="Toggle color theme"><i data-lucide="sun" class="size-4 dark:hidden"></i><i data-lucide="moon" class="hidden size-4 dark:block"></i></button>
+  <div class="login-grid"></div><div class="login-orb"></div>
+  <div class="relative z-10 grid min-h-screen w-full place-items-center px-4 py-24">
+    <div class="w-full max-w-md">
+      <div class="mb-6 flex items-start gap-3 rounded-2xl border border-amber-300/15 bg-amber-300/[.06] p-4 text-amber-100/75">
+        <i data-lucide="triangle-alert" class="mt-0.5 size-5 shrink-0 text-amber-300"></i>
+        <p class="text-xs leading-5"><b class="block text-sm text-amber-100">Intentionally vulnerable lab</b>Use only on localhost or an isolated training network.</p>
+      </div>
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="mb-7">
+          <span class="login-icon"><i data-lucide="scan-face" class="size-6"></i></span>
+          <p class="mt-6 font-mono text-[10px] font-bold uppercase tracking-[.25em] text-cyan-400">Authenticate to continue</p>
+          <h1 id="login-title" class="mt-2 text-3xl font-extrabold tracking-tight text-white">Welcome back, analyst.</h1>
+          <p class="mt-2 text-sm text-slate-400">Enter the local credentials to access your workspace.</p>
+        </div>
+        {% include 'partials/login_form.html' %}
+      </section>
+      <div class="credentials-card mt-4">
+        <div class="flex items-center gap-3"><span class="credentials-icon"><i data-lucide="graduation-cap" class="size-4"></i></span><div><p class="text-xs font-bold text-slate-200">Default learner account</p><p class="mt-1 font-mono text-xs text-slate-400"><span class="text-cyan-400">student</span> / <span class="text-cyan-400">student123</span></p></div></div>
+        <button class="copy-button" data-copy="student / student123" aria-label="Copy default learner credentials"><i data-lucide="copy" class="size-3.5"></i><span class="hidden sm:inline">Copy</span></button>
+      </div>
+      <p class="mt-6 text-center text-xs text-slate-600">No data leaves this local environment.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% macro severity_badge(label, tone='info') %}
+  {% set styles = {
+    'critical': 'badge-error',
+    'danger': 'badge-error',
+    'warning': 'badge-warning',
+    'success': 'badge-success',
+    'info': 'badge-info',
+    'neutral': 'badge-ghost'
+  } %}
+  <span class="badge {{ styles.get(tone, 'badge-info') }} badge-sm gap-1 border-0 font-bold uppercase tracking-wider">
+    {% if tone in ['critical', 'danger'] %}<span class="size-1.5 rounded-full bg-current"></span>{% endif %}
+    {{ label }}
+  </span>
+{% endmacro %}
+
+{% macro status_badge(status) %}
+  {% if status == 'Completed' %}
+    <span class="status-pill status-complete"><i data-lucide="circle-check" class="size-3.5"></i>{{ status }}</span>
+  {% elif status == 'In progress' %}
+    <span class="status-pill status-progress"><i data-lucide="loader-circle" class="size-3.5"></i>{{ status }}</span>
+  {% else %}
+    <span class="status-pill status-pending"><i data-lucide="circle-dashed" class="size-3.5"></i>{{ status }}</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro difficulty_badge(difficulty) %}
+  {% set cls = 'difficulty-beginner' if difficulty == 'Beginner' else ('difficulty-intermediate' if difficulty == 'Intermediate' else 'difficulty-advanced') %}
+  <span class="difficulty-pill {{ cls }}">{{ difficulty }}</span>
+{% endmacro %}
+
+{% macro stat_card(label, value, helper, icon, tone='cyan') %}
+  <article class="surface-card stat-card group">
+    <div class="stat-icon stat-icon-{{ tone }}"><i data-lucide="{{ icon }}" class="size-5"></i></div>
+    <div>
+      <p class="eyebrow">{{ label }}</p>
+      <p class="mt-2 text-3xl font-extrabold tracking-tight">{{ value }}</p>
+      <p class="mt-1 text-sm text-base-content/55">{{ helper }}</p>
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro progress_bar(value, label='Course progress') %}
+  <div class="w-full" aria-label="{{ label }}: {{ value }} percent">
+    <div class="mb-2 flex items-center justify-between gap-3 text-sm">
+      <span class="font-semibold">{{ label }}</span>
+      <span class="font-mono text-xs text-cyan-500 dark:text-cyan-300">{{ value }}%</span>
+    </div>
+    <div class="h-2.5 overflow-hidden rounded-full bg-base-content/10">
+      <div class="progress-fill h-full rounded-full" style="--progress: {{ value }}%"></div>
+    </div>
+  </div>
+{% endmacro %}
+
+{% macro module_card(module, is_complete=false, is_in_progress=false) %}
+  <article class="module-card surface-card group relative flex h-full flex-col overflow-hidden">
+    <div class="module-card-glow"></div>
+    <div class="relative flex items-start justify-between gap-4">
+      <div class="module-icon"><i data-lucide="{{ module.icon }}" class="size-6"></i></div>
+      {{ status_badge('Completed' if is_complete else ('In progress' if is_in_progress else 'Not started')) }}
+    </div>
+    <div class="relative mt-6 flex flex-1 flex-col">
+      <p class="font-mono text-xs font-medium tracking-widest text-cyan-600 dark:text-cyan-300">{{ module.owasp_id }}</p>
+      <h3 class="mt-2 text-lg font-bold leading-snug">{{ module.name }}</h3>
+      <p class="mt-3 flex-1 text-sm leading-6 text-base-content/60">{{ module.description }}</p>
+      <div class="mt-5 flex items-center justify-between gap-3 border-t border-base-content/10 pt-4">
+        {{ difficulty_badge(module.difficulty) }}
+        <a href="{{ url_for('main.module_detail', module_id=module.id) }}" class="module-link stretched-link" aria-label="Start {{ module.name }}">
+          {{ 'Review' if is_complete else 'Start lab' }} <i data-lucide="arrow-up-right" class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+        </a>
+      </div>
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro alert_box(title, text, tone='info', icon='info') %}
+  <div class="lab-alert lab-alert-{{ tone }}" role="note">
+    <div class="lab-alert-icon"><i data-lucide="{{ icon }}" class="size-5"></i></div>
+    <div><p class="font-bold">{{ title }}</p><p class="mt-1 text-sm leading-6 opacity-75">{{ text }}</p></div>
+  </div>
+{% endmacro %}
+
+{% macro code_block(code, label='Python', tone='default') %}
+  <div class="code-window code-window-{{ tone }}">
+    <div class="code-toolbar">
+      <span class="code-dots"><i></i><i></i><i></i></span>
+      <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400">{{ label }}</span>
+      <button type="button" class="copy-button" data-copy="{{ code|e }}" aria-label="Copy code">
+        <i data-lucide="copy" class="size-3.5"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code>{{ code }}</code></pre>
+  </div>
+{% endmacro %}
+
+{% macro terminal_block(lines, title='lab@local') %}
+  <div class="terminal-window">
+    <div class="terminal-toolbar">
+      <span class="code-dots"><i></i><i></i><i></i></span>
+      <span class="font-mono text-[11px] text-slate-400">{{ title }}</span>
+      <span class="size-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+    </div>
+    <div class="space-y-3 p-5 font-mono text-sm">
+      {% for line in lines %}
+        <div class="flex gap-3"><span class="select-none text-cyan-400">$</span><code class="break-all text-slate-200">{{ line }}</code></div>
+      {% endfor %}
+    </div>
+  </div>
+{% endmacro %}

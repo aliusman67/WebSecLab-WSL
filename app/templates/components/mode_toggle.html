@@ -1,0 +1,11 @@
+{% set active_mode = mode|default(lab_mode) %}
+<form class="mode-toggle" hx-post="{{ url_for('main.set_mode') }}" hx-target="this" hx-swap="outerHTML">
+  <span class="sr-only">Select lab mode</span>
+  <button type="submit" name="mode" value="vulnerable" class="{{ 'active vulnerable' if active_mode == 'vulnerable' else '' }}" aria-pressed="{{ 'true' if active_mode == 'vulnerable' else 'false' }}">
+    <i data-lucide="bug" class="size-3.5"></i><span>Vulnerable</span>
+  </button>
+  <button type="submit" name="mode" value="secure" class="{{ 'active secure' if active_mode == 'secure' else '' }}" aria-pressed="{{ 'true' if active_mode == 'secure' else 'false' }}">
+    <i data-lucide="shield-check" class="size-3.5"></i><span>Secure</span>
+  </button>
+  <span class="htmx-indicator mode-spinner loading loading-spinner loading-xs"></span>
+</form>

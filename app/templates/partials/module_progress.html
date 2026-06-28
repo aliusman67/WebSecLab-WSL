@@ -1,0 +1,11 @@
+{% from 'components/ui.html' import status_badge %}
+{% if oob_update %}<span id="module-status-badge" hx-swap-oob="true">{{ status_badge(module_status) }}</span>{% endif %}
+<div id="module-progress-card" class="min-w-[280px] rounded-2xl border border-base-content/10 bg-base-300/50 p-4 backdrop-blur-sm">
+  <div class="flex items-center justify-between text-xs"><span class="font-bold">Module progress</span><span class="font-mono text-cyan-600 dark:text-cyan-300">{{ '100%' if is_complete else '40%' }}</span></div>
+  <div class="mt-3 h-2 overflow-hidden rounded-full bg-base-content/10"><div class="progress-fill h-full rounded-full" style="--progress: {{ '100%' if is_complete else '40%' }}"></div></div>
+  {% if is_complete %}
+    <div class="mt-3 flex items-center justify-between text-[11px] text-base-content/45"><span class="flex items-center gap-1.5 font-bold text-emerald-500"><i data-lucide="circle-check" class="size-3.5"></i>Completed</span><span>7 of 7 steps</span></div>
+  {% else %}
+    <div class="mt-3 flex items-center justify-between gap-3"><span class="flex items-center gap-1 text-[11px] text-base-content/45"><i data-lucide="clock-3" class="size-3.5"></i>15 min</span><button class="btn btn-xs border-emerald-500/20 bg-emerald-500/10 font-bold text-emerald-500 hover:bg-emerald-500/15" hx-post="{{ url_for('main.complete_module', module_id=module.id) }}" hx-target="#module-progress-card" hx-swap="outerHTML"><span class="htmx-indicator loading loading-spinner loading-xs"></span><i data-lucide="check" class="size-3.5"></i>Mark complete</button></div>
+  {% endif %}
+</div>

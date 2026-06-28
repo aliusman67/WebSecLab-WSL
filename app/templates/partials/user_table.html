@@ -1,0 +1,12 @@
+{% from 'components/ui.html' import severity_badge %}
+{% if users %}
+<div class="overflow-x-auto">
+  <table class="admin-table">
+    <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last active</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>{% for user in users %}<tr><td><div class="flex items-center gap-3"><span class="table-avatar">{{ user.initials }}</span><span><b>{{ user.name }}</b><small>{{ user.email }}</small></span></div></td><td><span class="role-badge role-{{ user.role|lower }}">{{ user.role }}</span></td><td><span class="flex items-center gap-2 text-xs font-medium"><span class="size-1.5 rounded-full {{ 'bg-emerald-500' if user.status == 'Active' else 'bg-amber-500' }}"></span>{{ user.status }}</span></td><td class="text-xs text-base-content/50">{{ user.last_seen }}</td><td><button class="icon-button ml-auto" aria-label="Actions for {{ user.name }}"><i data-lucide="ellipsis" class="size-4"></i></button></td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% else %}
+<div class="grid place-items-center px-5 py-14 text-center"><span class="grid size-12 place-items-center rounded-2xl bg-base-content/5 text-base-content/35"><i data-lucide="user-search" class="size-6"></i></span><h3 class="mt-4 text-sm font-bold">No users found</h3><p class="mt-1 text-xs text-base-content/45">Try a different name, email, or role.</p></div>
+{% endif %}
+

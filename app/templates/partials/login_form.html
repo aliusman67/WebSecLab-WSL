@@ -1,0 +1,19 @@
+<form hx-post="{{ url_for('main.login') }}" hx-target="this" hx-swap="outerHTML" class="space-y-4">
+  {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+  {% if error %}
+    <div class="flex items-start gap-3 rounded-xl border border-rose-400/20 bg-rose-400/10 p-3.5 text-rose-200" role="alert">
+      <i data-lucide="circle-x" class="mt-0.5 size-4 shrink-0"></i><p class="text-xs leading-5">{{ error }}</p>
+    </div>
+  {% endif %}
+  <label class="form-control block">
+    <span class="mb-2 block text-xs font-bold text-slate-300">Username</span>
+    <span class="input-shell"><i data-lucide="user" class="size-4"></i><input name="username" type="text" autocomplete="username" placeholder="Enter username" required autofocus></span>
+  </label>
+  <label class="form-control block" x-data="{ visible: false }">
+    <span class="mb-2 block text-xs font-bold text-slate-300">Password</span>
+    <span class="input-shell"><i data-lucide="lock-keyhole" class="size-4"></i><input name="password" :type="visible ? 'text' : 'password'" autocomplete="current-password" placeholder="Enter password" required><button type="button" @click="visible = !visible" :aria-label="visible ? 'Hide password' : 'Show password'"><i data-lucide="eye" class="size-4"></i></button></span>
+  </label>
+  <button type="submit" class="btn mt-2 h-12 w-full border-0 bg-cyan-400 font-extrabold text-slate-950 hover:bg-cyan-300 disabled:opacity-70">
+    <span class="htmx-indicator loading loading-spinner loading-sm"></span><span class="submit-label">Enter workspace</span><i data-lucide="arrow-right" class="submit-label size-4"></i>
+  </button>
+</form>

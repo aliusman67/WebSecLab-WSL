@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import stat_card, module_card, progress_bar, alert_box %}
+{% block title %}Dashboard — OWASP Lab{% endblock %}
+{% block app_content %}
+{% set continue_module = in_progress or 'a01' %}
+<div class="flex flex-col gap-6">
+  <section class="welcome-card relative overflow-hidden">
+    <div class="welcome-grid"></div><div class="welcome-glow"></div>
+    <div class="relative z-10 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_360px]">
+      <div>
+        <div class="flex flex-wrap items-center gap-2"><span class="badge border-cyan-500/20 bg-cyan-500/10 font-mono text-[10px] font-bold text-cyan-600 dark:text-cyan-300">LEARNING PATH</span><span class="flex items-center gap-1.5 text-xs text-base-content/45"><span class="size-1.5 rounded-full bg-emerald-500"></span>Lab online</span></div>
+        <h1 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">Welcome back, {{ current_user.name.split(' ')[0] }}.</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-7 text-base-content/60">Continue exploring the OWASP Top 10:2025. Break the local simulation, understand the boundary, then prove the remediation works.</p>
+        <div class="mt-6 flex flex-wrap gap-3"><a href="{{ url_for('main.module_detail', module_id=continue_module) }}" class="btn h-11 border-0 bg-cyan-500 px-5 font-bold text-slate-950 hover:bg-cyan-400">{{ 'Review' if completed|length == 10 else 'Continue' }} {{ continue_module|upper }} <i data-lucide="arrow-right" class="size-4"></i></a><a href="#modules" class="btn h-11 border-base-content/10 bg-base-content/5 px-5 font-bold hover:bg-base-content/10">Browse modules</a></div>
+      </div>
+      <div class="progress-panel">
+        <div class="flex items-center justify-between"><div><p class="eyebrow">Overall progress</p><p class="mt-1 text-sm font-bold">{{ completed|length }} of 10 modules</p></div><div class="progress-ring" style="--value: {{ progress }}"><span>{{ progress }}%</span></div></div>
+        <div class="mt-5">{{ progress_bar(progress, 'Learning path') }}</div>
+        <p class="mt-4 flex items-center gap-2 text-xs text-base-content/50"><i data-lucide="{{ 'flame' if completed else 'rocket' }}" class="size-4 text-amber-500"></i>{{ completed|length ~ '-module learning streak' if completed else 'Your first module is ready' }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Lab statistics">
+    {{ stat_card('Total modules', '10', 'OWASP 2025 categories', 'boxes', 'cyan') }}
+    {{ stat_card('Completed', completed|length, progress ~ '% of your path', 'circle-check-big', 'emerald') }}
+    {{ stat_card('Vulnerable endpoints', '24', 'Across all modules', 'bug', 'amber') }}
+    {{ stat_card('Secure examples', '10', 'Side-by-side fixes', 'shield-check', 'violet') }}
+  </section>
+
+  <section id="modules" class="pt-2">
+    <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div><p class="eyebrow text-cyan-600 dark:text-cyan-300">Lab curriculum</p><h2 class="mt-2 text-2xl font-extrabold tracking-tight">OWASP Top 10 modules</h2><p class="mt-2 text-sm text-base-content/55">Choose a module to start a focused, guided exercise.</p></div>
+      <div class="flex items-center gap-2 rounded-xl border border-base-content/10 bg-base-200 p-1 text-xs"><button class="rounded-lg bg-base-content/10 px-3 py-2 font-bold">All modules</button><button class="rounded-lg px-3 py-2 text-base-content/50 transition hover:text-base-content">In progress</button></div>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+      {% for item in modules %}{{ module_card(item, item.id in completed, item.id == in_progress) }}{% endfor %}
+    </div>
+  </section>
+
+  <section class="mt-2 grid gap-4 lg:grid-cols-[1fr_1fr]">
+    {{ alert_box('Train safely', 'This application is intentionally vulnerable. Keep it on localhost or an isolated Docker network and use only the included simulated targets.', 'warning', 'triangle-alert') }}
+    {{ alert_box('Learning tip', 'When an exploit works, switch to secure mode and submit the same input again. The contrast is where the lesson sticks.', 'info', 'lightbulb') }}
+  </section>
+</div>
+{% endblock %}

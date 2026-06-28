@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Vulnerable debug error — OWASP Lab{% endblock %}
+{% block app_content %}
+<nav class="mb-5 flex items-center gap-2 text-xs text-base-content/45" aria-label="Breadcrumb"><a href="{{ url_for('main.dashboard') }}">Dashboard</a><i data-lucide="chevron-right" class="size-3.5"></i><span>Debug error demo</span></nav>
+<section class="debug-page overflow-hidden rounded-2xl border border-rose-500/20 bg-[#100b10] shadow-2xl">
+  <header class="flex flex-col justify-between gap-4 border-b border-rose-500/20 bg-rose-500/[.06] p-5 sm:flex-row sm:items-center"><div class="flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-rose-500/15 text-rose-400"><i data-lucide="bug" class="size-5"></i></span><div><p class="text-sm font-bold text-rose-200">Unhandled exception</p><p class="mt-0.5 font-mono text-[10px] text-rose-300/50">VULNERABLE DEBUG RESPONSE</p></div></div><span class="badge border-rose-500/20 bg-rose-500/10 font-mono text-[10px] text-rose-300">500 INTERNAL SERVER ERROR</span></header>
+  <div class="p-5 sm:p-8"><h1 class="font-mono text-xl font-bold text-slate-100">ZeroDivisionError: division by zero</h1><p class="mt-3 text-sm leading-6 text-slate-500">This intentionally unsafe page demonstrates the internal detail a production response must never expose.</p>
+    <div class="mt-7 overflow-hidden rounded-xl border border-white/10 bg-[#07090d]"><div class="flex items-center justify-between border-b border-white/10 px-4 py-3"><span class="font-mono text-[10px] text-slate-500">Traceback (most recent call last)</span><span class="code-dots"><i></i><i></i><i></i></span></div><pre class="overflow-x-auto p-5 font-mono text-xs leading-7 text-slate-400"><code><span class="text-slate-600">File</span> <span class="text-cyan-300">"/app/app/routes.py"</span>, line <span class="text-amber-300">241</span>, in calculate_order
+  unit_price = total / quantity
+               <span class="text-rose-400">~~~~~~^~~~~~~~~~</span>
+<span class="text-rose-300">ZeroDivisionError: division by zero</span>
+
+<span class="text-slate-600">Environment:</span>
+  DATABASE_HOST = <span class="text-emerald-300">"db.internal"</span>
+  DEBUG = <span class="text-amber-300">True</span>
+  SECRET_KEY = <span class="text-rose-300">"[exposed demo value]"</span></code></pre></div>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row"><a href="{{ url_for('main.secure_error_demo') }}" class="btn border-0 bg-emerald-400 font-bold text-slate-950 hover:bg-emerald-300"><i data-lucide="shield-check" class="size-4"></i>Compare secure error</a><a href="{{ url_for('main.module_detail', module_id='a10') }}" class="btn border-white/10 bg-white/5 font-bold text-slate-200 hover:bg-white/10">Return to A10</a></div>
+  </div>
+</section>
+{% endblock %}

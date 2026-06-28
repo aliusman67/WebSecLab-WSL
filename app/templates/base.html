@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="cyberdark" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local-only OWASP Top 10:2025 learning lab.">
+  <title>{% block title %}OWASP Lab{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}" type="image/svg+xml">
+  <script>
+    (() => {
+      const saved = localStorage.getItem('owasp-lab-theme') || 'cyberdark';
+      document.documentElement.dataset.theme = saved;
+      document.documentElement.classList.toggle('dark', saved === 'cyberdark');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css" rel="stylesheet" type="text/css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="cyberdark"]'],
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'sans-serif'], mono: ['DM Mono', 'monospace'] },
+          colors: { ink: '#060a10', panel: '#0d131d', cyanlab: '#22d3ee', violetlab: '#8b5cf6' }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="min-h-screen bg-base-300 text-base-content antialiased" x-data="{ sidebarOpen: false }">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  {% if not public_page %}
+    <div class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+         x-cloak x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false"></div>
+    {% include 'partials/sidebar.html' %}
+    <div class="min-h-screen lg:pl-72">
+      {% include 'partials/navbar.html' %}
+      <main id="main-content" class="px-4 pb-12 pt-5 sm:px-6 lg:px-8 lg:pt-8">
+        <div class="mx-auto max-w-[1500px]">
+          {% block app_content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  {% else %}
+    <main id="main-content">
+      {% block public_content %}{% endblock %}
+    </main>
+  {% endif %}
+
+  <div id="toast-region" class="toast toast-end toast-bottom z-[100]" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
